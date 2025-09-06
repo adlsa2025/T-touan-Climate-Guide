@@ -1,0 +1,41 @@
+<!-- Load Google Charts -->
+<script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+<script type="text/javascript">
+  google.charts.load('current', {packages:['corechart']});
+  google.charts.setOnLoadCallback(drawChart);
+
+  function drawChart() {
+    var data = google.visualization.arrayToDataTable([
+      ['Season', 'Avg Temp (°C)', 'Rainfall (mm/month)', 'Humidity (%)', 'Sunshine (hrs/day)'],
+      ['Winter (Dec–Feb)', 13.5, 90, 75, 6],
+      ['Spring (Mar–May)', 19, 50, 70, 8],
+      ['Summer (Jun–Aug)', 27.5, 5, 67, 11.5],
+      ['Autumn (Sep–Nov)', 23.5, 65, 72, 7.5]
+    ]);
+
+    var options = {
+      title: 'Tetouan Seasonal Climate Overview',
+      hAxis: {title: 'Season'},
+      vAxis: {title: 'Values'},
+      seriesType: 'bars',
+      series: {
+        0: {targetAxisIndex: 0, type: 'bars'},   // Temp
+        1: {targetAxisIndex: 1, type: 'bars'},   // Rainfall
+        2: {targetAxisIndex: 0, type: 'line'},   // Humidity
+        3: {targetAxisIndex: 0, type: 'line'}    // Sunshine
+      },
+      vAxes: {
+        0: {title: 'Temperature (°C), Humidity (%), Sunshine (hrs/day)'},
+        1: {title: 'Rainfall (mm/month)'}
+      },
+      legend: { position: 'bottom' },
+      colors: ['#ff7043','#42a5f5','#66bb6a','#fbc02d']
+    };
+
+    var chart = new google.visualization.ComboChart(document.getElementById('climate_chart'));
+    chart.draw(data, options);
+  }
+</script>
+
+<!-- Chart Container -->
+<div id="climate_chart" style="width: 100%; height: 500px;"></div>
